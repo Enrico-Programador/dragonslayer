@@ -1,4 +1,3 @@
 class Races():
-    def __init__(self, name, race):
+    def __init__(self, name):
         self.name = name
-        self.race = race
