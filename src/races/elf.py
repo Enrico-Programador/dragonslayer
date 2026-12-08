@@ -3,6 +3,7 @@ from races.race import Races
 class Elf(Races):
     def __init__(self, name):
         super().__init__(name)
-        self.health = 80
-        self.ability = 5
+        self.baseHealth = 8
+        self.baseSkills = 3
         self.race = "Elf"
+        self.level = 1
