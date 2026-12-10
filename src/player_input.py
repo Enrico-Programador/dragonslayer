@@ -1,14 +1,20 @@
 
-
-def combat(player, enemy, ally=None):
+def player_combat(player, enemy, ally=None):
     try:
-        action = int(input("1. Attack  2. Skills  3. Potion  4. Flee  5. Character Sheet\n"))
+        action = int(input("\n\n1. Attack  2. Skills  3. Potion  4. Flee  5. Character Sheet  6. Check Enemies\n"))
         if action == 1:
             print("You are attacking!")
-            [print(f"{i+1} {enemy[i].name} || {enemy[i].health} health") for i in range(len(enemy))]
-            choice1 = int(input("Choose an enemy to attack:"))
+            choice1 = int(input("Choose an enemy to attack: "))
             player.basicAttack(enemy[choice1-1], [player, enemy, ally])
-            [enemy[i].alive_check() for i in range(len(enemy))]
 
+        elif action == 3:
+            player.drinkPotion()
+
+        elif action == 6:
+            [print(f"{i+1} {enemy[i].name} || {enemy[i].health} health") for i in range(len(enemy))]
+            return player_combat(player, enemy, ally)
+        
+        else:
+            return player_combat(player, enemy, ally)
     except ValueError:
-        return combat(player, enemy, ally)
+        return player_combat(player, enemy, ally)

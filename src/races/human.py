@@ -6,4 +6,8 @@ class Human(Races):
         self.baseHealth = 10
         self.baseSkills = 2
         self.race = "Human"
-        self.level = 1
+
+    def level_up(self):
+        self.level = self.level + 1
+        self.baseHealth = self.baseHealth + 2
+        self.baseSkills = self.baseSkills + 1

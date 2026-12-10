@@ -1,5 +1,5 @@
 from dice import Dice
-from player_input import combat
+from player_input import player_combat
 
 
 class Adventurer():
@@ -11,20 +11,24 @@ class Adventurer():
         self.health = player.baseHealth
         self.skills = player.baseSkills
 
-    def basicAttack(self, other, alive_check):
-        if other.is_alive == False:
-            print("Choose another target")
-            return combat(alive_check[0], alive_check[1], alive_check[2])
+    def basicAttack(self, target, combat_info):
+        if target.is_alive == False:
+            print(f"\n{target.name} is dead. Choose another target\n")
+            return player_combat(combat_info[0], combat_info[1], combat_info[2])
         
-        dmg = Dice(1).rollD10()
-        print(f"{self.name} deal {dmg} damage to {other.name}.")
-        other.health = other.health - dmg
-        if other.health<0:
-             other.health=0
-        print(f"{other.name}s health {other.health}")
+        dmg = Dice(1).rollD10() #this is the only camp that changes when creating an ability
+
+        print(f"\n{self.name} deal {dmg} damage to {target.name}.")
+        target.health = target.health - dmg
+        if target.health<0:
+             target.health=0
+        print(f"{target.name}s health {target.health}\n")
 
     def drinkPotion(self):
-            heal = Dice(1 * self.player.level).rollD6()
-            print(f"{self.name} heal {heal} damage.")
+            heal = Dice(self.player.level).rollD6()
+            print(f"\n{self.name} heal {heal} damage.")
             self.potions = self.potions - 1
             self.health = self.health + heal
+            if self.health>self.player.baseHealth:
+                 self.health = self.player.baseHealth
+            print(f"{self.name} total health: {self.health}.\n")

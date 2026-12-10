@@ -39,3 +39,19 @@ class Dice():
                     total = total + r
                 print(f"Total: {total}")
                 return total
+
+
+
+
+random_names = ["Grim","Snaggle","Bork","Morg","Zug",
+                "Grub","Thrak","Grom","Skrit","Nok",
+                "Brak","Murk","Dreg","Zork","Ruk",
+                "Bog","Krug","Mog","Skrag","Vex",
+                "Droop","Grog","Nib","Blitz","Fang",
+                "Snork","Wart","Grizzle","Bonk","Razz",
+                "Blim","Krag","Zig","Munch","Scab",
+                "Bram","Doom","Flint","Snarl","Wug",
+                "Pip","Rumble","Trog","Snot","Crag",
+                "Boggle","Narg","Fizz","Stump","Gobb"]
+def get_random_name():
+    return random.choice(random_names)
