@@ -1,6 +1,7 @@
 
 import time
 
+from level_up import LevelUp
 from player_input import player_combat
 
 
@@ -11,12 +12,14 @@ def combat(players, enemies):
     won_combat = True
     print("Entering combat!\n")
     while total_health>0:
-        for player in players:
+        for p in range(len(players)):
             [print(f"{i+1} {enemies[i].name} || {enemies[i].health} health") for i in range(len(enemies))]
             time.sleep(1)
-            player_combat(player, enemies)
+            player_combat(players[p], enemies)
             time.sleep(1)
             [enemies[i].alive_check(players) for i in range(len(enemies))]
+            #players[p] = LevelUp(players[p])
+            print(players[p].job)
 
         for enemy in enemies:
             time.sleep(1)

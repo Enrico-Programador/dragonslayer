@@ -26,3 +26,4 @@ def Create_Character():
             print("Please enter a number, not text.")
     player.append(races[player_race])
     return player
+#example of a return value Dwarf("Jojo")

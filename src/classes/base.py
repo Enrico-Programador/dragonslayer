@@ -10,6 +10,7 @@ class Adventurer():
         self.xp = 0
         self.health = player.baseHealth
         self.skills = player.baseSkills
+        self.job = "Aventurer"
 
     def basicAttack(self, target, combat_info):
         if target.is_alive == False:

@@ -1,5 +1,6 @@
 import random
 from dice import Dice
+from level_up import gainXP
 
 
 class Enemy():
@@ -13,13 +14,10 @@ class Enemy():
     def alive_check(self, players):
         if self.is_alive==False:
             return 
-        
         self.is_alive = self.health > 0
         if self.is_alive==False:
-            for player in players:
-                player.xp = player.xp + self.xp
+            gainXP(self.xp, players)
             print(f"{self.name} is dead")
-            print(f"{self.xp} XP gained")
             return
 
     def attack(self, players):
